@@ -89,3 +89,10 @@ def test_duplicate_id_rejected_even_after_cancel(shop):
     shop.cancel("O1")
     with pytest.raises(ValueError):
         shop.place("O1", "A", 1, 100)
+
+
+def test_minimum_positive_unit_price_is_allowed(shop):
+    total = shop.place("O1", "A", 1, 1)
+    assert total == 1001
+    assert shop.stock["A"] == 4
+    assert shop.orders["O1"]["status"] == "PLACED"

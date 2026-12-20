@@ -1,0 +1,454 @@
+{
+  "environment": {
+    "python": "3.11.4",
+    "pytest": "8.4.2",
+    "platform": "Windows",
+    "application_commit": "54aa6c8982dc6dd2f84c61acf4522d8805678c6e"
+  },
+  "before": {
+    "baseline": {
+      "starter": {
+        "outcome": "passed",
+        "tests": 2
+      },
+      "expanded": {
+        "outcome": "passed",
+        "tests": 114
+      }
+    },
+    "mutants": [
+      {
+        "id": "M01",
+        "file": "bookstore/pricing.py",
+        "line": 4,
+        "original": "premium and subtotal >= 10000",
+        "replacement": "premium and subtotal > 10000",
+        "starter": {
+          "outcome": "survived",
+          "tests": 2
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_pricing_discount.py::test_premium_discount_boundary[10000-15]",
+            "tests/test_pricing_discount.py::test_discount_full_decision_table[10000-True-True-15]",
+            "tests/test_pricing_discount.py::test_discount_full_decision_table[10000-True-False-15]",
+            "tests/test_pricing_total.py::test_order_total_examples[10000-True-False-False-9000]"
+          ]
+        }
+      },
+      {
+        "id": "M02",
+        "file": "bookstore/pricing.py",
+        "line": 9,
+        "original": "return 5",
+        "replacement": "return 6",
+        "starter": {
+          "outcome": "survived",
+          "tests": 2
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_pricing_discount.py::test_non_premium_coupon_gives_five_percent[0]",
+            "tests/test_pricing_discount.py::test_non_premium_coupon_gives_five_percent[1]",
+            "tests/test_pricing_discount.py::test_non_premium_coupon_gives_five_percent[9999]",
+            "tests/test_pricing_discount.py::test_non_premium_coupon_gives_five_percent[10000]",
+            "tests/test_pricing_discount.py::test_non_premium_coupon_gives_five_percent[15000]",
+            "tests/test_pricing_discount.py::test_non_premium_coupon_gives_five_percent[100000]",
+            "tests/test_pricing_discount.py::test_discount_full_decision_table[10000-False-True-5]",
+            "tests/test_pricing_discount.py::test_discount_full_decision_table[9999-False-True-5]",
+            "tests/test_pricing_total.py::test_order_total_examples[5000-False-True-False-5750]",
+            "tests/test_pricing_total.py::test_discount_is_rounded_down[19-False-True-1019]",
+            "tests/test_pricing_total.py::test_discount_is_rounded_down[101-False-True-1096]"
+          ]
+        }
+      },
+      {
+        "id": "M03",
+        "file": "bookstore/pricing.py",
+        "line": 16,
+        "original": "subtotal >= 15000",
+        "replacement": "subtotal > 15000",
+        "starter": {
+          "outcome": "survived",
+          "tests": 2
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_pricing_shipping.py::test_free_shipping_at_threshold[15000-True-True]",
+            "tests/test_pricing_shipping.py::test_free_shipping_at_threshold[15000-True-False]",
+            "tests/test_pricing_shipping.py::test_free_shipping_at_threshold[15000-False-True]",
+            "tests/test_pricing_shipping.py::test_free_shipping_at_threshold[15000-False-False]",
+            "tests/test_pricing_shipping.py::test_shipping_full_decision_table[15000-True-True-0]",
+            "tests/test_pricing_shipping.py::test_shipping_full_decision_table[15000-True-False-0]",
+            "tests/test_pricing_shipping.py::test_shipping_full_decision_table[15000-False-True-0]",
+            "tests/test_pricing_shipping.py::test_shipping_full_decision_table[15000-False-False-0]",
+            "tests/test_pricing_total.py::test_order_total_examples[15000-False-False-False-15000]",
+            "tests/test_pricing_total.py::test_order_total_examples[15000-True-False-False-12750]",
+            "tests/test_pricing_total.py::test_shipping_eligibility_uses_original_subtotal"
+          ]
+        }
+      },
+      {
+        "id": "M04",
+        "file": "bookstore/pricing.py",
+        "line": 22,
+        "original": "return 1000",
+        "replacement": "return 1001",
+        "starter": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_starter.py::test_standard_shipping"
+          ]
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_pricing_shipping.py::test_shipping_zero_subtotal_is_valid",
+            "tests/test_pricing_shipping.py::test_standard_shipping_below_threshold[0]",
+            "tests/test_pricing_shipping.py::test_standard_shipping_below_threshold[1]",
+            "tests/test_pricing_shipping.py::test_standard_shipping_below_threshold[14999]",
+            "tests/test_pricing_shipping.py::test_shipping_full_decision_table[14999-False-False-1000]",
+            "tests/test_pricing_total.py::test_total_zero_subtotal_is_just_shipping",
+            "tests/test_pricing_total.py::test_order_total_examples[5000-False-False-False-6000]",
+            "tests/test_pricing_total.py::test_order_total_examples[5000-False-True-False-5750]",
+            "tests/test_pricing_total.py::test_order_total_examples[14999-False-False-False-15999]",
+            "tests/test_pricing_total.py::test_discount_is_rounded_down[19-False-True-1019]",
+            "tests/test_pricing_total.py::test_discount_is_rounded_down[101-False-True-1096]",
+            "tests/test_starter.py::test_standard_shipping"
+          ]
+        }
+      },
+      {
+        "id": "M05",
+        "file": "bookstore/pricing.py",
+        "line": 27,
+        "original": "subtotal - discount",
+        "replacement": "subtotal + discount",
+        "starter": {
+          "outcome": "survived",
+          "tests": 2
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_pricing_total.py::test_order_total_examples[5000-False-True-False-5750]",
+            "tests/test_pricing_total.py::test_order_total_examples[9999-True-False-False-9500]",
+            "tests/test_pricing_total.py::test_order_total_examples[10000-True-False-False-9000]",
+            "tests/test_pricing_total.py::test_order_total_examples[15000-True-False-False-12750]",
+            "tests/test_pricing_total.py::test_discount_is_rounded_down[999-True-False-1400]",
+            "tests/test_pricing_total.py::test_discount_is_rounded_down[101-False-True-1096]",
+            "tests/test_pricing_total.py::test_discount_is_rounded_down[10001-True-False-9001]",
+            "tests/test_pricing_total.py::test_shipping_eligibility_uses_original_subtotal"
+          ]
+        }
+      },
+      {
+        "id": "M06",
+        "file": "bookstore/orders.py",
+        "line": 14,
+        "original": "quantity > self.stock[sku]",
+        "replacement": "quantity >= self.stock[sku]",
+        "starter": {
+          "outcome": "survived",
+          "tests": 2
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_orders_lifecycle.py::test_stock_restored_exactly_once",
+            "tests/test_orders_place.py::test_order_exactly_available_stock_is_allowed",
+            "tests/test_orders_place.py::test_sequential_orders_deplete_stock"
+          ]
+        }
+      },
+      {
+        "id": "M07",
+        "file": "bookstore/orders.py",
+        "line": 17,
+        "original": "self.stock[sku] -= quantity",
+        "replacement": "self.stock[sku] += quantity",
+        "starter": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_starter.py::test_order_reduces_stock"
+          ]
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_orders_lifecycle.py::test_cancel_placed_order_restores_stock",
+            "tests/test_orders_lifecycle.py::test_stock_restored_exactly_once",
+            "tests/test_orders_lifecycle.py::test_orders_are_independent",
+            "tests/test_orders_place.py::test_successful_order_records_state",
+            "tests/test_orders_place.py::test_order_exactly_available_stock_is_allowed",
+            "tests/test_orders_place.py::test_order_one_below_stock_is_allowed",
+            "tests/test_orders_place.py::test_sequential_orders_deplete_stock",
+            "tests/test_starter.py::test_order_reduces_stock"
+          ]
+        }
+      },
+      {
+        "id": "M08",
+        "file": "bookstore/orders.py",
+        "line": 32,
+        "original": "self.stock[order['sku']] += order['quantity']",
+        "replacement": "self.stock[order['sku']] -= order['quantity']",
+        "starter": {
+          "outcome": "survived",
+          "tests": 2
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_orders_lifecycle.py::test_cancel_placed_order_restores_stock",
+            "tests/test_orders_lifecycle.py::test_stock_restored_exactly_once",
+            "tests/test_orders_lifecycle.py::test_orders_are_independent"
+          ]
+        }
+      },
+      {
+        "id": "M09",
+        "file": "bookstore/orders.py",
+        "line": 12,
+        "original": "unit_price <= 0",
+        "replacement": "unit_price <= 1",
+        "starter": {
+          "outcome": "survived",
+          "tests": 2
+        },
+        "expanded": {
+          "outcome": "survived",
+          "tests": 114
+        }
+      }
+    ]
+  },
+  "after": {
+    "baseline": {
+      "starter": {
+        "outcome": "passed",
+        "tests": 2
+      },
+      "expanded": {
+        "outcome": "passed",
+        "tests": 115
+      }
+    },
+    "mutants": [
+      {
+        "id": "M01",
+        "file": "bookstore/pricing.py",
+        "line": 4,
+        "original": "premium and subtotal >= 10000",
+        "replacement": "premium and subtotal > 10000",
+        "starter": {
+          "outcome": "survived",
+          "tests": 2
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_pricing_discount.py::test_premium_discount_boundary[10000-15]",
+            "tests/test_pricing_discount.py::test_discount_full_decision_table[10000-True-True-15]",
+            "tests/test_pricing_discount.py::test_discount_full_decision_table[10000-True-False-15]",
+            "tests/test_pricing_total.py::test_order_total_examples[10000-True-False-False-9000]"
+          ]
+        }
+      },
+      {
+        "id": "M02",
+        "file": "bookstore/pricing.py",
+        "line": 9,
+        "original": "return 5",
+        "replacement": "return 6",
+        "starter": {
+          "outcome": "survived",
+          "tests": 2
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_pricing_discount.py::test_non_premium_coupon_gives_five_percent[0]",
+            "tests/test_pricing_discount.py::test_non_premium_coupon_gives_five_percent[1]",
+            "tests/test_pricing_discount.py::test_non_premium_coupon_gives_five_percent[9999]",
+            "tests/test_pricing_discount.py::test_non_premium_coupon_gives_five_percent[10000]",
+            "tests/test_pricing_discount.py::test_non_premium_coupon_gives_five_percent[15000]",
+            "tests/test_pricing_discount.py::test_non_premium_coupon_gives_five_percent[100000]",
+            "tests/test_pricing_discount.py::test_discount_full_decision_table[10000-False-True-5]",
+            "tests/test_pricing_discount.py::test_discount_full_decision_table[9999-False-True-5]",
+            "tests/test_pricing_total.py::test_order_total_examples[5000-False-True-False-5750]",
+            "tests/test_pricing_total.py::test_discount_is_rounded_down[19-False-True-1019]",
+            "tests/test_pricing_total.py::test_discount_is_rounded_down[101-False-True-1096]"
+          ]
+        }
+      },
+      {
+        "id": "M03",
+        "file": "bookstore/pricing.py",
+        "line": 16,
+        "original": "subtotal >= 15000",
+        "replacement": "subtotal > 15000",
+        "starter": {
+          "outcome": "survived",
+          "tests": 2
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_pricing_shipping.py::test_free_shipping_at_threshold[15000-True-True]",
+            "tests/test_pricing_shipping.py::test_free_shipping_at_threshold[15000-True-False]",
+            "tests/test_pricing_shipping.py::test_free_shipping_at_threshold[15000-False-True]",
+            "tests/test_pricing_shipping.py::test_free_shipping_at_threshold[15000-False-False]",
+            "tests/test_pricing_shipping.py::test_shipping_full_decision_table[15000-True-True-0]",
+            "tests/test_pricing_shipping.py::test_shipping_full_decision_table[15000-True-False-0]",
+            "tests/test_pricing_shipping.py::test_shipping_full_decision_table[15000-False-True-0]",
+            "tests/test_pricing_shipping.py::test_shipping_full_decision_table[15000-False-False-0]",
+            "tests/test_pricing_total.py::test_order_total_examples[15000-False-False-False-15000]",
+            "tests/test_pricing_total.py::test_order_total_examples[15000-True-False-False-12750]",
+            "tests/test_pricing_total.py::test_shipping_eligibility_uses_original_subtotal"
+          ]
+        }
+      },
+      {
+        "id": "M04",
+        "file": "bookstore/pricing.py",
+        "line": 22,
+        "original": "return 1000",
+        "replacement": "return 1001",
+        "starter": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_starter.py::test_standard_shipping"
+          ]
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_orders_place.py::test_minimum_positive_unit_price_is_allowed",
+            "tests/test_pricing_shipping.py::test_shipping_zero_subtotal_is_valid",
+            "tests/test_pricing_shipping.py::test_standard_shipping_below_threshold[0]",
+            "tests/test_pricing_shipping.py::test_standard_shipping_below_threshold[1]",
+            "tests/test_pricing_shipping.py::test_standard_shipping_below_threshold[14999]",
+            "tests/test_pricing_shipping.py::test_shipping_full_decision_table[14999-False-False-1000]",
+            "tests/test_pricing_total.py::test_total_zero_subtotal_is_just_shipping",
+            "tests/test_pricing_total.py::test_order_total_examples[5000-False-False-False-6000]",
+            "tests/test_pricing_total.py::test_order_total_examples[5000-False-True-False-5750]",
+            "tests/test_pricing_total.py::test_order_total_examples[14999-False-False-False-15999]",
+            "tests/test_pricing_total.py::test_discount_is_rounded_down[19-False-True-1019]",
+            "tests/test_pricing_total.py::test_discount_is_rounded_down[101-False-True-1096]",
+            "tests/test_starter.py::test_standard_shipping"
+          ]
+        }
+      },
+      {
+        "id": "M05",
+        "file": "bookstore/pricing.py",
+        "line": 27,
+        "original": "subtotal - discount",
+        "replacement": "subtotal + discount",
+        "starter": {
+          "outcome": "survived",
+          "tests": 2
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_pricing_total.py::test_order_total_examples[5000-False-True-False-5750]",
+            "tests/test_pricing_total.py::test_order_total_examples[9999-True-False-False-9500]",
+            "tests/test_pricing_total.py::test_order_total_examples[10000-True-False-False-9000]",
+            "tests/test_pricing_total.py::test_order_total_examples[15000-True-False-False-12750]",
+            "tests/test_pricing_total.py::test_discount_is_rounded_down[999-True-False-1400]",
+            "tests/test_pricing_total.py::test_discount_is_rounded_down[101-False-True-1096]",
+            "tests/test_pricing_total.py::test_discount_is_rounded_down[10001-True-False-9001]",
+            "tests/test_pricing_total.py::test_shipping_eligibility_uses_original_subtotal"
+          ]
+        }
+      },
+      {
+        "id": "M06",
+        "file": "bookstore/orders.py",
+        "line": 14,
+        "original": "quantity > self.stock[sku]",
+        "replacement": "quantity >= self.stock[sku]",
+        "starter": {
+          "outcome": "survived",
+          "tests": 2
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_orders_lifecycle.py::test_stock_restored_exactly_once",
+            "tests/test_orders_place.py::test_order_exactly_available_stock_is_allowed",
+            "tests/test_orders_place.py::test_sequential_orders_deplete_stock"
+          ]
+        }
+      },
+      {
+        "id": "M07",
+        "file": "bookstore/orders.py",
+        "line": 17,
+        "original": "self.stock[sku] -= quantity",
+        "replacement": "self.stock[sku] += quantity",
+        "starter": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_starter.py::test_order_reduces_stock"
+          ]
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_orders_lifecycle.py::test_cancel_placed_order_restores_stock",
+            "tests/test_orders_lifecycle.py::test_stock_restored_exactly_once",
+            "tests/test_orders_lifecycle.py::test_orders_are_independent",
+            "tests/test_orders_place.py::test_successful_order_records_state",
+            "tests/test_orders_place.py::test_order_exactly_available_stock_is_allowed",
+            "tests/test_orders_place.py::test_order_one_below_stock_is_allowed",
+            "tests/test_orders_place.py::test_sequential_orders_deplete_stock",
+            "tests/test_orders_place.py::test_minimum_positive_unit_price_is_allowed",
+            "tests/test_starter.py::test_order_reduces_stock"
+          ]
+        }
+      },
+      {
+        "id": "M08",
+        "file": "bookstore/orders.py",
+        "line": 32,
+        "original": "self.stock[order['sku']] += order['quantity']",
+        "replacement": "self.stock[order['sku']] -= order['quantity']",
+        "starter": {
+          "outcome": "survived",
+          "tests": 2
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_orders_lifecycle.py::test_cancel_placed_order_restores_stock",
+            "tests/test_orders_lifecycle.py::test_stock_restored_exactly_once",
+            "tests/test_orders_lifecycle.py::test_orders_are_independent"
+          ]
+        }
+      },
+      {
+        "id": "M09",
+        "file": "bookstore/orders.py",
+        "line": 12,
+        "original": "unit_price <= 0",
+        "replacement": "unit_price <= 1",
+        "starter": {
+          "outcome": "survived",
+          "tests": 2
+        },
+        "expanded": {
+          "outcome": "killed",
+          "tests": [
+            "tests/test_orders_place.py::test_minimum_positive_unit_price_is_allowed"
+          ]
+        }
+      }
+    ]
+  }
+}
